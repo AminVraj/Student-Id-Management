@@ -1,0 +1,240 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .student-dashboard {
+            min-height: 100vh;
+            background: #f4f6f9;
+        }
+
+        .student-navbar {
+            background: #315b8c;
+            color: white;
+            padding: 18px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .student-navbar h2 {
+            margin: 0;
+            font-size: 22px;
+        }
+
+        .student-navbar button {
+            background: white;
+            color: #315b8c;
+            border: none;
+            padding: 9px 18px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .student-content {
+            max-width: 1100px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .welcome-section {
+            margin-bottom: 25px;
+        }
+
+        .welcome-section h1 {
+            color: #2c3e50;
+            margin-bottom: 8px;
+        }
+
+        .welcome-section p {
+            color: #777;
+        }
+
+        .student-info-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+            margin-bottom: 25px;
+        }
+
+        .student-info-card h3 {
+            color: #315b8c;
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+
+        .student-info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .info-item {
+            padding: 12px;
+            background: #f7f9fc;
+            border-radius: 6px;
+        }
+
+        .info-item label {
+            display: block;
+            color: #777;
+            font-size: 13px;
+            margin-bottom: 6px;
+        }
+
+        .info-item strong {
+            color: #333;
+        }
+
+        .semester-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+        }
+
+        .semester-card h3 {
+            color: #315b8c;
+            margin-top: 0;
+        }
+
+        .semester-badge {
+            display: inline-block;
+            background: #e5eef9;
+            color: #315b8c;
+            padding: 8px 15px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        @media (max-width: 600px) {
+            .student-info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .student-navbar h2 {
+                font-size: 17px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+<div class="student-dashboard">
+
+    <!-- NAVIGATION BAR -->
+    <div class="student-navbar">
+
+        <h2>Student Portal</h2>
+
+        <form method="POST" action="{{ url_for('logout') }}">
+
+            <button type="submit">
+                Logout
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <div class="student-content">
+
+        <!-- WELCOME SECTION -->
+        <div class="welcome-section">
+
+            <h1>Welcome, {{ student.name }}!</h1>
+
+            <p>
+                Welcome to your Student ID Management Portal.
+            </p>
+
+        </div>
+
+
+        <!-- STUDENT INFORMATION -->
+        <div class="student-info-card">
+
+            <h3>My Personal Details</h3>
+
+            <div class="student-info-grid">
+
+                <div class="info-item">
+                    <label>Student Name</label>
+                    <strong>{{ student.name }}</strong>
+                </div>
+
+                <div class="info-item">
+                    <label>Enrollment Number</label>
+                    <strong>{{ student.enrollment_number }}</strong>
+                </div>
+
+                <div class="info-item">
+                    <label>Course</label>
+                    <strong>{{ student.course }}</strong>
+                </div>
+
+                <div class="info-item">
+                    <label>Department</label>
+                    <strong>{{ student.department }}</strong>
+                </div>
+
+                <div class="info-item">
+                    <label>Semester</label>
+                    <strong>{{ student.semester }}</strong>
+                </div>
+
+                <div class="info-item">
+                    <label>Email</label>
+                    <strong>{{ student.email }}</strong>
+                </div>
+
+                <div class="info-item">
+                    <label>Contact Number</label>
+                    <strong>{{ student.contact }}</strong>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- SEMESTER INFORMATION -->
+        <div class="semester-card">
+
+            <h3>My Academic Information</h3>
+
+            <p>
+                Your currently registered semester:
+            </p>
+
+            <span class="semester-badge">
+                Semester {{ student.semester }}
+            </span>
+
+            <p style="margin-top: 20px; color: #777;">
+                Your semester-wise student information and
+                academic schedule will be available here.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

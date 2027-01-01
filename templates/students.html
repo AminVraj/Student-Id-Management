@@ -1,0 +1,201 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management | Student ID Management</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="sidebar-header">
+            <h2>Student ID</h2>
+            <p>Management System</p>
+        </div>
+
+        <nav class="sidebar-menu">
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('students') }}" class="active">Student Management</a>
+            <a href="{{ url_for('add_student') }}">Add Student</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <form action="{{ url_for('logout') }}" method="POST">
+                <button type="submit" class="logout-btn">Logout</button>
+            </form>
+        </div>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="dashboard-header">
+
+            <div>
+                <h1>Student Management</h1>
+                <p>View and manage registered student records.</p>
+            </div>
+
+            <a href="{{ url_for('add_student') }}" class="add-btn">
+                + Add Student
+            </a>
+
+        </header>
+
+
+        <!-- Search -->
+        <section class="search-section">
+
+            <form action="{{ url_for('students') }}" method="GET">
+
+                <input
+                    type="text"
+                    name="search"
+                    placeholder="Search by name, enrollment number or course..."
+                    value="{{ search }}"
+                >
+
+                <button type="submit" class="search-btn">
+                    Search
+                </button>
+
+                <a href="{{ url_for('students') }}" class="reset-btn">
+                    Reset
+                </a>
+
+            </form>
+
+        </section>
+
+
+        <!-- Student Records -->
+        <section class="recent-section">
+
+            <div class="section-header">
+                <h2>Registered Students</h2>
+                <span>Total Records: {{ students|length }}</span>
+            </div>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Photo</th>
+                            <th>Name</th>
+                            <th>Enrollment Number</th>
+                            <th>Course</th>
+                            <th>Department</th>
+                            <th>Semester</th>
+                            <th>Contact</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for student in students %}
+
+                        <tr>
+
+                            <td>{{ student.student_id }}</td>
+
+                            <td>
+                                {% if student.photo %}
+                                    <img
+                                        src="{{ url_for('uploaded_file', filename=student.photo) }}"
+                                        alt="Student Photo"
+                                        width="45"
+                                        height="45"
+                                        style="object-fit: cover; border-radius: 5px;"
+                                    >
+                                {% else %}
+                                    No Photo
+                                {% endif %}
+                            </td>
+
+                            <td>{{ student.name }}</td>
+
+                            <td>{{ student.enrollment_number }}</td>
+
+                            <td>{{ student.course }}</td>
+
+                            <td>{{ student.department }}</td>
+
+                            <td>{{ student.semester }}</td>
+
+                            <td>{{ student.contact }}</td>
+
+                            <td>
+
+                                <div class="action-buttons">
+
+                                    <a
+                                        href="{{ url_for('edit_student', student_id=student.student_id) }}"
+                                        class="edit-btn"
+                                    >
+                                        Edit
+                                    </a>
+
+                                    <form
+                                        action="{{ url_for('delete_student', student_id=student.student_id) }}"
+                                        method="POST"
+                                        onsubmit="return confirmDelete()"
+                                    >
+                                        <button type="submit" class="delete-btn">
+                                            Delete
+                                        </button>
+                                    </form>
+
+                                    <a
+                                        href="{{ url_for('id_card', student_id=student.student_id) }}"
+                                        class="view-btn"
+                                    >
+                                        ID Card
+                                    </a>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="9" style="text-align: center;">
+                                No student records found.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>

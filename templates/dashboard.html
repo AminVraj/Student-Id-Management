@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | Student ID Management</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="sidebar-header">
+                <h2>Student ID</h2>
+                <p>Management System</p>
+            </div>
+
+            <nav class="sidebar-menu">
+
+                <a href="{{ url_for('dashboard') }}" class="active">
+                    Dashboard
+                </a>
+
+                <a href="{{ url_for('students') }}">
+                    Student Management
+                </a>
+
+                <a href="{{ url_for('add_student') }}">
+                    Add Student
+                </a>
+
+            </nav>
+
+            <div class="sidebar-footer">
+
+                <form action="{{ url_for('logout') }}" method="POST">
+                    <button type="submit" class="logout-btn">
+                        Logout
+                    </button>
+                </form>
+
+            </div>
+
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Top Header -->
+            <header class="dashboard-header">
+
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Welcome to the Student ID Management System.</p>
+                </div>
+
+                <div class="admin-info">
+                    <span>Administrator</span>
+                </div>
+
+            </header>
+
+
+            <!-- Statistics Cards -->
+            <section class="dashboard-cards">
+
+                <div class="dashboard-card">
+                    <h3>Total Students</h3>
+                    <h2>{{ total_students }}</h2>
+                    <p>Registered students</p>
+                </div>
+
+                <div class="dashboard-card">
+                    <h3>Generated ID Cards</h3>
+                    <h2>{{ generated_cards }}</h2>
+                    <p>ID cards generated</p>
+                </div>
+
+                <div class="dashboard-card">
+                    <h3>Pending ID Cards</h3>
+                    <h2>{{ total_students - generated_cards }}</h2>
+                    <p>Cards not yet generated</p>
+                </div>
+
+            </section>
+
+
+            <!-- Recent Registrations -->
+            <section class="recent-section">
+
+                <div class="section-header">
+
+                    <h2>Recent Student Registrations</h2>
+
+                    <a href="{{ url_for('students') }}">
+                        View All Students
+                    </a>
+
+                </div>
+
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Student ID</th>
+                                <th>Name</th>
+                                <th>Enrollment Number</th>
+                                <th>Course</th>
+                                <th>Registration Date</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for student in recent_students %}
+
+                            <tr>
+                                <td>{{ student.student_id }}</td>
+                                <td>{{ student.name }}</td>
+                                <td>{{ student.enrollment_number }}</td>
+                                <td>{{ student.course }}</td>
+                                <td>
+                                    {{ student.created_at.strftime('%d-%m-%Y') }}
+                                </td>
+                            </tr>
+
+                            {% else %}
+
+                            <tr>
+                                <td colspan="5">
+                                    No student registrations found.
+                                </td>
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

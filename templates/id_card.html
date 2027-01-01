@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student ID Card</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="id-page-container">
+
+    <!-- Page Header -->
+    <div class="id-page-header">
+
+        <h1>Student Identity Card</h1>
+
+        <p>Preview the student's ID card before printing.</p>
+
+    </div>
+
+
+    <!-- Student ID Card -->
+    <div class="student-id-card">
+
+        <!-- College Header -->
+        <div class="id-card-header">
+
+    <img
+        src="{{ url_for('static', filename='images/college_logo.jpeg') }}"
+        alt="College Logo"
+        class="college-logo"
+    >
+
+    <div class="college-details">
+
+        <h2>GLS University</h2>
+
+        <p>Student Identity Card</p>
+
+    </div>
+
+</div>
+
+
+        <!-- Student Details -->
+        <div class="id-card-body">
+
+            <div class="student-photo">
+
+                {% if student.photo %}
+
+                    <img
+                        src="{{ url_for('uploaded_file', filename=student.photo) }}"
+                        alt="Student Photograph"
+                    >
+
+                {% else %}
+
+                    <div class="no-photo">
+                        No Photo
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+
+            <div class="student-details">
+
+                <h3>{{ student.name }}</h3>
+
+                <p>
+                    <strong>Enrollment No:</strong>
+                    {{ student.enrollment_number }}
+                </p>
+
+                <p>
+                    <strong>Course:</strong>
+                    {{ student.course }}
+                </p>
+
+                <p>
+                    <strong>Department:</strong>
+                    {{ student.department }}
+                </p>
+
+                <p>
+                    <strong>Semester:</strong>
+                    {{ student.semester }}
+                </p>
+
+                <p>
+                    <strong>Date of Birth:</strong>
+                    {{ student.dob.strftime('%d-%m-%Y') }}
+                </p>
+
+                <p>
+                    <strong>Contact:</strong>
+                    {{ student.contact }}
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- Card Footer -->
+        <div class="id-card-footer">
+
+            <p>Authorized Student Identity Card</p>
+
+        </div>
+
+    </div>
+
+
+    <!-- Action Buttons -->
+    <div class="id-card-actions">
+
+        <button
+            type="button"
+            onclick="printStudentID()"
+            class="login-btn"
+        >
+            Print ID Card
+        </button>
+
+        <a
+            href="{{ url_for('students') }}"
+            class="reset-btn"
+        >
+            Back to Students
+        </a>
+
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>

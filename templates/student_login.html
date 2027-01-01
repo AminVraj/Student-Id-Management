@@ -1,0 +1,166 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Login | Student ID Management</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .student-login-wrapper {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            background: #f4f6f9;
+        }
+
+        .student-login-card {
+            width: 100%;
+            max-width: 440px;
+            background: white;
+            padding: 35px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .student-login-card h1 {
+            text-align: center;
+            color: #2c3e50;
+            font-size: 27px;
+            margin-bottom: 8px;
+        }
+
+        .student-login-card .subtitle {
+            text-align: center;
+            color: #777;
+            margin-bottom: 30px;
+        }
+
+        .student-login-card label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .student-login-card input {
+            width: 100%;
+            padding: 13px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 15px;
+        }
+
+        .student-login-card button {
+            width: 100%;
+            padding: 13px;
+            background: #315b8c;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .student-login-card button:hover {
+            background: #24466f;
+        }
+
+        .student-login-card .admin-link {
+            text-align: center;
+            margin-top: 22px;
+        }
+
+        .student-login-card a {
+            color: #315b8c;
+            text-decoration: none;
+        }
+
+        .student-login-card a:hover {
+            text-decoration: underline;
+        }
+
+        .student-login-message {
+            padding: 12px;
+            margin-bottom: 18px;
+            background: #fce8e8;
+            color: #a33;
+            border-radius: 6px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="student-login-wrapper">
+
+        <div class="student-login-card">
+
+            <h1>Student ID Management</h1>
+
+            <p class="subtitle">Student Portal Login</p>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% for category, message in messages %}
+                    <div class="student-login-message">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endwith %}
+
+            <form method="POST"
+                  action="{{ url_for('student_login') }}">
+
+                <label for="username">
+                    Enrollment Number
+                </label>
+
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    placeholder="Enter your enrollment number"
+                    required
+                >
+
+                <label for="password">
+                    Password
+                </label>
+
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Enter your password"
+                    required
+                >
+
+                <button type="submit">
+                    Student Login
+                </button>
+
+            </form>
+
+            <div class="admin-link">
+                <a href="{{ url_for('login') }}">
+                    Go to Admin Login
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

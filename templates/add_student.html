@@ -1,0 +1,319 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% if student %}Edit Student{% else %}Add Student{% endif %}
+        | Student ID Management
+    </title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="sidebar-header">
+            <h2>Student ID</h2>
+            <p>Management System</p>
+        </div>
+
+        <nav class="sidebar-menu">
+
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+
+            <a href="{{ url_for('students') }}">Student Management</a>
+
+            <a href="{{ url_for('add_student') }}" class="active">
+                Add Student
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+
+            <form action="{{ url_for('logout') }}" method="POST">
+                <button type="submit" class="logout-btn">Logout</button>
+            </form>
+
+        </div>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="dashboard-header">
+
+            <div>
+                <h1>
+                    {% if student %}
+                        Edit Student
+                    {% else %}
+                        Add New Student
+                    {% endif %}
+                </h1>
+
+                <p>Enter the student's information below.</p>
+            </div>
+
+            <a href="{{ url_for('students') }}" class="add-btn">
+                Back to Students
+            </a>
+
+        </header>
+
+
+        <!-- Student Form -->
+        <section class="form-section">
+
+            <form
+                action="{% if student %}{{ url_for('edit_student', student_id=student.student_id) }}{% else %}{{ url_for('add_student') }}{% endif %}"
+                method="POST"
+                enctype="multipart/form-data"
+                onsubmit="return validateStudentForm()"
+            >
+
+                <!-- Personal Information -->
+                <div class="form-heading">
+                    <h2>Personal Information</h2>
+                </div>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+
+                        <label for="name">Student Name *</label>
+
+                        <input
+                            type="text"
+                            id="name"
+                            name="name"
+                            value="{{ student.name if student else '' }}"
+                            placeholder="Enter full name"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="enrollment_number">
+                            Enrollment Number *
+                        </label>
+
+                        <input
+                            type="text"
+                            id="enrollment_number"
+                            name="enrollment_number"
+                            value="{{ student.enrollment_number if student else '' }}"
+                            placeholder="Enter enrollment number"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="dob">Date of Birth *</label>
+
+                        <input
+                            type="date"
+                            id="dob"
+                            name="dob"
+                            value="{{ student.dob.strftime('%Y-%m-%d') if student and student.dob else '' }}"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="contact">Contact Number *</label>
+
+                        <input
+                            type="tel"
+                            id="contact"
+                            name="contact"
+                            value="{{ student.contact if student else '' }}"
+                            placeholder="Enter contact number"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="email">Email Address *</label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            value="{{ student.email if student else '' }}"
+                            placeholder="Enter email address"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="photo">Student Photograph</label>
+
+                        <input
+                            type="file"
+                            id="photo"
+                            name="photo"
+                            accept=".jpg,.jpeg,.png"
+                            onchange="previewStudentPhoto(event)"
+                        >
+
+                        {% if student and student.photo %}
+
+                            <p>Current photo: {{ student.photo }}</p>
+
+                        {% endif %}
+
+                        <img
+                            id="photo-preview"
+                            src=""
+                            alt="Photo Preview"
+                            style="display: none; width: 100px; height: 120px; object-fit: cover; margin-top: 10px;"
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- Academic Information -->
+                <div class="form-heading">
+                    <h2>Academic Information</h2>
+                </div>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+
+                        <label for="course">Course *</label>
+
+                        <input
+                            type="text"
+                            id="course"
+                            name="course"
+                            value="{{ student.course if student else '' }}"
+                            placeholder="Example: B.Tech"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="department">Department *</label>
+
+                        <input
+                            type="text"
+                            id="department"
+                            name="department"
+                            value="{{ student.department if student else '' }}"
+                            placeholder="Example: Computer Engineering"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="semester">Semester *</label>
+
+                        <select id="semester" name="semester" required>
+
+                            <option value="">Select Semester</option>
+
+                            {% for sem in range(1, 9) %}
+
+                                <option
+                                    value="{{ sem }}"
+                                    {% if student and student.semester == sem %}selected{% endif %}
+                                >
+                                    Semester {{ sem }}
+                                </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Address Information -->
+                <div class="form-heading">
+                    <h2>Address Information</h2>
+                </div>
+
+                <div class="form-group">
+
+                    <label for="address">Complete Address *</label>
+
+                    <textarea
+                        id="address"
+                        name="address"
+                        rows="4"
+                        placeholder="Enter complete residential address"
+                        required
+                    >{{ student.address if student else '' }}</textarea>
+
+                </div>
+
+
+                <!-- Form Buttons -->
+                <div class="form-actions">
+
+                    <a href="{{ url_for('students') }}" class="reset-btn">
+                        Cancel
+                    </a>
+
+                    <button type="submit" class="login-btn">
+
+                        {% if student %}
+                            Update Student
+                        {% else %}
+                            Register Student
+                        {% endif %}
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>

@@ -1,0 +1,23 @@
+# Python cache
+__pycache__/
+*.pyc
+
+# Virtual environment
+venv/
+env/
+
+# Environment variables
+.env
+
+# IDE settings
+.vscode/
+
+# Database backups
+*.sql
+*.db
+
+# System files
+.DS_Store
+Thumbs.db
+
+create_student_account.py
